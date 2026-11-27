@@ -484,8 +484,7 @@
     <!-- Product 1 -->
     <div class="product-card" onclick="showProduct('p1')">
       <div class="card-img-wrap">
-        <img class="card-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S20db64e0a8294f4e9a1c2a0e0f0e0b0bZ.jpg" 
-          onerror="this.style.background='#1e1e1e';this.style.display='block'" alt="Woolen Sweater Grey">
+        <img class="card-img" src="img14.jpg" alt="Woolen Sweater Grey">
       </div>
       <div class="card-badge">-43%</div>
       <div class="card-info">
@@ -498,11 +497,10 @@
       </div>
     </div>
 
-    <!-- Product 2 (same product different color shown) -->
+    <!-- Product 2 -->
     <div class="product-card" onclick="showProduct('p1')">
       <div class="card-img-wrap">
-        <img class="card-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S20db64e0a8294f4e9a1c2a0e0f0e0b0bZ.jpg"
-          onerror="this.style.background='#1e1e1e'" alt="Woolen Sweater Brown">
+        <img class="card-img" src="img11.jpg" alt="Woolen Sweater Brown">
       </div>
       <div class="card-badge">Hot</div>
       <div class="card-info">
@@ -663,15 +661,22 @@
   const products = {
     p1: {
       images: [
-        { src: '', alt: 'Sweater outfit full look' },
-        { src: '', alt: 'Sweater grey color' },
-        { src: '', alt: 'Sweater back view' },
-        { src: '', alt: 'Sweater detail' },
+        { src: 'img11.jpg', alt: 'Sweater outfit full look' },
+        { src: 'img10.jpg', alt: 'Sweater brown color' },
+        { src: 'img12.jpg', alt: 'Sweater back view' },
+        { src: 'img7.jpg',  alt: 'Sweater grey close up' },
+        { src: 'img1.jpg',  alt: 'Sweater grey detail' },
+        { src: 'img14.jpg', alt: 'Sweater grey outfit' },
       ]
     }
   };
 
   function showProduct(id) {
+    const p = products[id];
+    const container = document.getElementById('product-images');
+    container.innerHTML = p.images.map((img, i) =>
+      `<img src="${img.src}" alt="${img.alt}" ${i === 0 ? 'style="grid-column:1/-1;aspect-ratio:4/5;object-fit:cover;width:100%;display:block;"' : 'style="aspect-ratio:3/4;object-fit:cover;width:100%;display:block;"'}>`
+    ).join('');
     document.getElementById('grid-page').style.display = 'none';
     document.getElementById('product-page').style.display = 'block';
     window.scrollTo(0, 0);
